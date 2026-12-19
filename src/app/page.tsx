@@ -1,5 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import prisma from "@/lib/prisma";
+
+export const metadata: Metadata = {
+  title: "Démocratie Directe France : lire, amender et débattre les lois",
+  description:
+    "Plateforme citoyenne indépendante de démocratie directe en France. Consultez la Constitution, le Code civil, le Code pénal et le Code du travail, proposez des amendements et votez.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Démocratie Directe France : lire, amender et débattre les lois",
+    description:
+      "Consultez la Constitution et les grands codes de loi français, proposez des amendements argumentés et votez avec d'autres citoyens.",
+    url: "/",
+    type: "website",
+  },
+};
 
 // Server Component — fetch Prisma direct, pas d'aller-retour client/serveur inutile.
 // Les catégories sont rendues côté serveur : pas de flash de contenu vide au chargement.
@@ -44,8 +61,27 @@ async function getCategories(): Promise<Category[]> {
 export default async function Home() {
   const categories = await getCategories();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Démocratie Directe",
+    url: "https://directedemocratie.fr",
+    inLanguage: "fr-FR",
+    description:
+      "Plateforme citoyenne indépendante de démocratie directe en France pour lire, amender et débattre les textes de loi.",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: "https://directedemocratie.fr/search?q={search_term_string}",
+      "query-input": "required name=search_term_string",
+    },
+  };
+
   return (
     <div className="relative min-h-screen bg-slate-50/50 text-slate-800 overflow-hidden font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Effets lumineux floutés en arrière-plan */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-400/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-20 right-1/4 w-96 h-96 bg-indigo-400/10 rounded-full blur-[120px] pointer-events-none" />

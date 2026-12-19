@@ -16,9 +16,18 @@ const geistMono = Geist_Mono({
 import Navbar from "@/components/Navbar";
 import { SessionProvider } from "@/context/SessionContext";
 
+const siteUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://directedemocratie.fr";
+
 export const metadata: Metadata = {
-  title: "Démocratie Directe — Co-construction & Débat sur les lois françaises",
-  description: "Découvrez la démocratie directe sur les lois françaises. Explorez les codes officiels, amendez les articles et votez pour co-construire notre avenir !",
+  metadataBase: new URL(siteUrl),
+  title: "Démocratie Directe France : lire, amender et débattre les lois",
+  description:
+    "Plateforme citoyenne indépendante de démocratie directe en France. Consultez la Constitution, le Code civil, le Code pénal et le Code du travail, proposez des amendements et votez.",
+  openGraph: {
+    siteName: "Démocratie Directe",
+    locale: "fr_FR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Politique de confidentialité — Démocratie Directe",
+  title: "Politique de confidentialité | Démocratie Directe",
   description:
     "Politique de confidentialité et protection des données personnelles de la plateforme Démocratie Directe. Conformité RGPD.",
+  alternates: {
+    canonical: "/confidentialite",
+  },
 };
 
 export default function ConfidentialitePage() {

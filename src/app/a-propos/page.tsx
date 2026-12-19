@@ -1,6 +1,21 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "À propos de Démocratie Directe | Démarche citoyenne",
+  description:
+    "Découvrez la démarche citoyenne, neutre et open source de Démocratie Directe France : vulgarisation du droit français, amendements collaboratifs et transparence.",
+  alternates: {
+    canonical: "/a-propos",
+  },
+  openGraph: {
+    title: "À propos de Démocratie Directe | Démarche citoyenne",
+    description:
+      "Une initiative citoyenne indépendante et open source pour explorer et débattre des lois françaises.",
+    url: "/a-propos",
+    type: "website",
+  },
+};
 
 export default function AboutPage() {
   return (
@@ -39,7 +54,7 @@ export default function AboutPage() {
             </h2>
             <p>
               Ce projet n'est affilié à aucun parti politique, aucune organisation gouvernementale, ni aucun groupe d'influence. 
-              Il est conçu comme une **simulation collaborative d'intérêt général**. Les amendements proposés et les votes 
+              Il est conçu comme une <strong>simulation collaborative d'intérêt général</strong>. Les amendements proposés et les votes 
               exprimés sur cette plateforme n'ont aucune valeur légale.
             </p>
           </div>
@@ -51,7 +66,7 @@ export default function AboutPage() {
             </h2>
             <p>
               Pour garantir une confiance totale dans le traitement des propositions et des votes, l'intégralité du code source 
-              de la plateforme est **publique et libre (Open-Source)**. Chacun peut auditer le fonctionnement de l'application, 
+              de la plateforme est <strong>publique et libre (Open-Source)</strong>. Chacun peut auditer le fonctionnement de l'application, 
               proposer des correctifs ou l'héberger de manière autonome :
             </p>
             <div className="mt-3.5">
@@ -72,12 +87,12 @@ export default function AboutPage() {
               3. Gestion de la modération et comportement
             </h2>
             <p>
-              Pour préserver la qualité des échanges, la plateforme applique une **modération a posteriori**. Si vous constatez un contenu abusif 
+              Pour préserver la qualité des échanges, la plateforme applique une <strong>modération a posteriori</strong>. Si vous constatez un contenu abusif 
               (propos haineux, diffamatoires, insultants, spam, etc.), vous pouvez le signaler directement par e-mail à l'adresse de contact ci-dessous. 
               Tout contenu inapproprié sera retiré.
             </p>
             <p className="mt-2">
-              Chaque amendement citoyen doit être accompagné d'une **justification argumentée** afin de favoriser des débats riches et instructifs.
+              Chaque amendement citoyen doit être accompagné d'une <strong>justification argumentée</strong> afin de favoriser des débats riches et instructifs.
             </p>
           </div>
 
@@ -87,7 +102,7 @@ export default function AboutPage() {
               4. Respect de la vie privée
             </h2>
             <p>
-              Le site utilise un système de connexion par **Magic Link** (un lien temporaire envoyé par e-mail), évitant la gestion 
+              Le site utilise un système de connexion par <strong>Magic Link</strong> (un lien temporaire envoyé par e-mail), évitant la gestion 
               et le stockage de mots de passe. Vos données ne sont jamais partagées ni vendues. L'adresse e-mail sert uniquement à 
               sécuriser votre compte citoyen et à valider vos votes.
             </p>
