@@ -63,17 +63,45 @@ export default async function Home() {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Démocratie Directe",
-    url: "https://directedemocratie.fr",
-    inLanguage: "fr-FR",
-    description:
-      "Plateforme citoyenne indépendante de démocratie directe en France pour lire, amender et débattre les textes de loi.",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://directedemocratie.fr/search?q={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://directedemocratie.fr/#website",
+        name: "Démocratie Directe",
+        url: "https://directedemocratie.fr",
+        inLanguage: "fr-FR",
+        description:
+          "Plateforme citoyenne indépendante de démocratie directe en France pour lire, amender et débattre les textes de loi.",
+        publisher: { "@id": "https://directedemocratie.fr/#organization" },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: "https://directedemocratie.fr/search?q={search_term_string}",
+          "query-input": "required name=search_term_string",
+        },
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://directedemocratie.fr/#organization",
+        name: "Démocratie Directe",
+        url: "https://directedemocratie.fr",
+        email: "contact@directedemocratie.fr",
+        sameAs: ["https://github.com/directedemocratie/platform"],
+      },
+      ...(categories.length > 0
+        ? [
+            {
+              "@type": "ItemList",
+              name: "Textes de loi français disponibles",
+              itemListElement: categories.map((cat, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: cat.name,
+                url: `https://directedemocratie.fr${cat.href}`,
+              })),
+            },
+          ]
+        : []),
+    ],
   };
 
   return (

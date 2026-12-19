@@ -21,24 +21,35 @@ export interface CitizenProposal {
   citizenAuthor: string;
 }
 
+export interface OtherCodeLink {
+  name: string;
+  slug: string;
+  description: string;
+  articleCount: number;
+}
+
 interface CodeClientProps {
   codeSlug: string;
   codeName: string;
   codeIcon: string;
+  codeDescription: string;
   totalCount: number;
   amendedCount: number;
   initialArticles: SerializedCodeArticle[];
   initialProposals: Record<string, CitizenProposal | null>;
+  otherCodes: OtherCodeLink[];
 }
 
 export default function CodeClient({
   codeSlug,
   codeName,
   codeIcon,
+  codeDescription,
   totalCount,
   amendedCount,
   initialArticles,
   initialProposals,
+  otherCodes,
 }: CodeClientProps) {
   const [articles, setArticles] = useState<SerializedCodeArticle[]>(initialArticles);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -177,6 +188,19 @@ export default function CodeClient({
           )}
         </div>
       </header>
+
+      {/* Bandeau éditorial compact pour le contexte et la différenciation SEO */}
+      <section className="bg-slate-50/70 border-b border-gray-100 px-6 py-4">
+        <div className="max-w-5xl">
+          <p className="text-sm text-gray-600 leading-relaxed">
+            <strong className="text-gray-900">{codeName}</strong> : {codeDescription} Consultez les{" "}
+            {totalCount.toLocaleString("fr-FR")} articles officiels issus de l&apos;Open Data LEGI,
+            comparez-les avec les propositions citoyennes ({amendedCount} article
+            {amendedCount > 1 ? "s" : ""} amendé{amendedCount > 1 ? "s" : ""}) et soumettez vos
+            propres amendements argumentés.
+          </p>
+        </div>
+      </section>
 
       <div>
         <div className={`grid ${showCitizen ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"}`}>
@@ -344,6 +368,34 @@ export default function CodeClient({
           )}
         </div>
       </div>
+
+      {/* Maillage interne vers les autres codes */}
+      {otherCodes.length > 0 && (
+        <section className="bg-slate-50/60 border-t border-gray-200 px-6 py-10">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-4">
+              Explorer aussi les autres textes
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {otherCodes.map((other) => (
+                <Link
+                  key={other.slug}
+                  href={`/${other.slug}`}
+                  className="block bg-white border border-gray-200 rounded-xl p-4 hover:border-indigo-300 hover:shadow-sm transition-all"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="font-bold text-gray-900 text-sm">{other.name}</span>
+                    <span className="text-xs text-gray-400 shrink-0">
+                      {other.articleCount.toLocaleString("fr-FR")} art.
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-500 line-clamp-2">{other.description}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

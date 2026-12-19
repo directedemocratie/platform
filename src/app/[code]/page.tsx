@@ -26,13 +26,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${code.name} : lire et amender les articles | Démocratie Directe`,
-    description: `Explorez les articles du ${code.name}. Proposez des amendements, votez et débattez pour co-construire la législation française. ${code.description}`,
+    title: `${code.name} en ligne : lire et amender les articles | Démocratie Directe`,
+    description: `Explorez les articles du ${code.name} en ligne. Proposez des amendements, votez et débattez pour co-construire la législation française. ${code.description}`,
     alternates: {
       canonical: `/${code.slug}`,
     },
     openGraph: {
-      title: `${code.name} | Démocratie Directe`,
+      title: `${code.name} en ligne | Démocratie Directe`,
       description: code.description,
       url: `/${code.slug}`,
       type: "website",
@@ -49,7 +49,9 @@ export default async function CodePage({ params }: Props) {
       id: true,
       name: true,
       slug: true,
+      description: true,
       icon: true,
+      updatedAt: true,
       _count: { select: { articles: true } },
     },
   });
@@ -58,7 +60,7 @@ export default async function CodePage({ params }: Props) {
     notFound();
   }
 
-  const [initialArticles, amendedCount] = await Promise.all([
+  const [initialArticles, amendedCount, otherCodesRaw] = await Promise.all([
     prisma.article.findMany({
       where: { codeId: code.id },
       orderBy: { order: "asc" },
@@ -84,6 +86,16 @@ export default async function CodePage({ params }: Props) {
         codeId: code.id,
         proposals: { some: { status: "pending" } },
       },
+    }),
+    prisma.code.findMany({
+      where: { slug: { not: code.slug } },
+      select: {
+        name: true,
+        slug: true,
+        description: true,
+        _count: { select: { articles: true } },
+      },
+      orderBy: { name: "asc" },
     }),
   ]);
 
@@ -111,21 +123,46 @@ export default async function CodePage({ params }: Props) {
     };
   });
 
-  const breadcrumbJsonLd = {
+  const otherCodes = otherCodesRaw.map((c) => ({
+    name: c.name,
+    slug: c.slug,
+    description: c.description,
+    articleCount: c._count.articles,
+  }));
+
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
+    "@graph": [
       {
-        "@type": "ListItem",
-        position: 1,
-        name: "Accueil",
-        item: BASE_URL,
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Accueil",
+            item: BASE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: code.name,
+            item: `${BASE_URL}/${code.slug}`,
+          },
+        ],
       },
       {
-        "@type": "ListItem",
-        position: 2,
+        "@type": "Legislation",
         name: code.name,
-        item: `${BASE_URL}/${code.slug}`,
+        description: code.description,
+        url: `${BASE_URL}/${code.slug}`,
+        inLanguage: "fr-FR",
+        legislationJurisdiction: "FR",
+        dateModified: code.updatedAt.toISOString(),
+        publisher: {
+          "@type": "Organization",
+          name: "Démocratie Directe",
+          url: BASE_URL,
+        },
       },
     ],
   };
@@ -134,16 +171,18 @@ export default async function CodePage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <CodeClient
         codeSlug={code.slug}
         codeName={code.name}
         codeIcon={code.icon}
+        codeDescription={code.description}
         totalCount={code._count.articles}
         amendedCount={amendedCount}
         initialArticles={serializedArticles}
         initialProposals={initialProposals}
+        otherCodes={otherCodes}
       />
     </>
   );

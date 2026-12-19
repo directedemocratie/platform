@@ -107,28 +107,56 @@ export default async function ArticlePage({ params }: Props) {
     .sort((a, b) => b.score - a.score);
 
   const canonicalUrl = `${BASE_URL}/${article.code.slug}/${slugify(article.number)}`;
+  const fullArticleTitle =
+    article.title && article.title !== article.number
+      ? `${article.number} : ${article.title}`
+      : article.number;
 
-  const breadcrumbJsonLd = {
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
+    "@graph": [
       {
-        "@type": "ListItem",
-        position: 1,
-        name: "Accueil",
-        item: BASE_URL,
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Accueil",
+            item: BASE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: article.code.name,
+            item: `${BASE_URL}/${article.code.slug}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: article.number,
+            item: canonicalUrl,
+          },
+        ],
       },
       {
-        "@type": "ListItem",
-        position: 2,
-        name: article.code.name,
-        item: `${BASE_URL}/${article.code.slug}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: article.number,
-        item: canonicalUrl,
+        "@type": "Legislation",
+        name: `${fullArticleTitle} (${article.code.name})`,
+        legislationIdentifier: article.number,
+        text: article.content.slice(0, 1500),
+        url: canonicalUrl,
+        inLanguage: "fr-FR",
+        legislationJurisdiction: "FR",
+        dateModified: article.updatedAt.toISOString(),
+        isPartOf: {
+          "@type": "Legislation",
+          name: article.code.name,
+          url: `${BASE_URL}/${article.code.slug}`,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Démocratie Directe",
+          url: BASE_URL,
+        },
       },
     ],
   };
@@ -137,7 +165,7 @@ export default async function ArticlePage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <ArticleClient
         article={{
