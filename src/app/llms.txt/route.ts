@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { slugify } from "@/utils/slugify";
+import { GUIDES } from "@/app/guides/data";
 
 export const dynamic = "force-dynamic";
 
@@ -45,9 +46,15 @@ export async function GET() {
     "## Pages principales",
     "",
     `- [Accueil](${BASE_URL}/): présentation de la plateforme et accès aux textes de loi français.`,
+    `- [Amendements citoyens](${BASE_URL}/amendements): toutes les propositions citoyennes actives classées par score.`,
+    `- [Guides](${BASE_URL}/guides): fiches pédagogiques sur la démocratie directe et le droit français.`,
     `- [À propos](${BASE_URL}/a-propos): démarche citoyenne, neutralité, modération et code source open source.`,
     `- [Confidentialité](${BASE_URL}/confidentialite): politique RGPD et gestion des données personnelles.`,
     `- [Sitemap XML](${BASE_URL}/sitemap.xml): index des URLs prioritaires.`,
+    "",
+    "## Guides pédagogiques",
+    "",
+    ...GUIDES.map((g) => `- [${g.title}](${BASE_URL}/guides/${g.slug}): ${g.description}`),
     "",
     "## Codes de loi",
     "",

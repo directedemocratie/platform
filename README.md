@@ -4,7 +4,12 @@
 
 Démocratie Directe est une plateforme web civic-tech visant à rendre la législation française plus accessible et participative. Elle permet à chaque citoyen de lire les textes de loi officiels, de proposer des amendements argumentés et de voter pour faire émerger des consensus collectifs.
 
-> ⚠️ **Démarche expérimentale & pédagogique.** Ce projet est une simulation citoyenne indépendante. Les propositions et votes n'ont aucune valeur légale ou juridique.
+- Site en ligne : [https://directedemocratie.fr](https://directedemocratie.fr)
+- Index IA (`llms.txt`) : [https://directedemocratie.fr/llms.txt](https://directedemocratie.fr/llms.txt)
+- Contenu complet prioritaire (`llms-full.txt`) : [https://directedemocratie.fr/llms-full.txt](https://directedemocratie.fr/llms-full.txt)
+- Export Markdown par article : `https://directedemocratie.fr/{code}/{article}.md`
+
+> Démarche expérimentale et pédagogique. Ce projet est une simulation citoyenne indépendante. Les propositions et votes n'ont aucune valeur légale ou juridique.
 
 ---
 

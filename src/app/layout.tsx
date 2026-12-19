@@ -48,7 +48,13 @@ export default function RootLayout({
             </main>
             <footer className="w-full py-8 border-t border-slate-100/80 text-center text-xs text-slate-400 bg-white mt-12 shrink-0">
               <div className="max-w-5xl mx-auto px-6">
-                <div className="flex justify-center space-x-6 mb-3 font-semibold">
+                <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-3 font-semibold">
+                  <Link href="/amendements" className="text-slate-500 hover:text-indigo-600 transition-colors">
+                    Amendements citoyens
+                  </Link>
+                  <Link href="/guides" className="text-slate-500 hover:text-indigo-600 transition-colors">
+                    Guides
+                  </Link>
                   <Link href="/a-propos" className="text-slate-500 hover:text-indigo-600 transition-colors">
                     À propos & Démarche
                   </Link>

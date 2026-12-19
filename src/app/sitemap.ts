@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import prisma from "@/lib/prisma";
 import { slugify } from "@/utils/slugify";
+import { GUIDES } from "@/app/guides/data";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: `${baseUrl}/amendements`,
+      lastModified: new Date("2026-12-19"),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/guides`,
+      lastModified: new Date("2026-12-19"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...GUIDES.map((g) => ({
+      url: `${baseUrl}/guides/${g.slug}`,
+      lastModified: new Date(g.updatedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${baseUrl}/a-propos`,
       lastModified: new Date("2026-12-19"),
