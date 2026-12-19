@@ -5,6 +5,7 @@ import Link from "next/link";
 import ProposeModificationButton from "./ProposeModificationButton";
 import { computeDiff } from "@/utils/diff";
 import { useSession } from "@/context/SessionContext";
+import { getLegalSource } from "@/lib/legalSources";
 
 export interface SerializedProposal {
   id: string;
@@ -138,14 +139,36 @@ export default function ArticleClient({
             </p>
           </div>
 
-          <p className="text-xs text-gray-400 mt-2 text-right">
-            Dernière mise à jour :{" "}
-            {new Date(article.updatedAt).toLocaleDateString("fr-FR", {
+          {(() => {
+            const legalSource = getLegalSource(article.code.slug);
+            const displayDate = legalSource?.lastUpdated ?? article.updatedAt;
+            const formattedDate = new Date(displayDate).toLocaleDateString("fr-FR", {
               day: "numeric",
               month: "long",
               year: "numeric",
-            })}
-          </p>
+            });
+
+            return (
+              <p className="text-xs text-gray-400 mt-2 text-right">
+                {legalSource ? (
+                  <>
+                    Source :{" "}
+                    <a
+                      href={legalSource.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-indigo-600 transition-colors"
+                    >
+                      Légifrance (Open Data LEGI)
+                    </a>{" "}
+                    · Dernière mise à jour du texte : {formattedDate}
+                  </>
+                ) : (
+                  <>Dernière mise à jour : {formattedDate}</>
+                )}
+              </p>
+            );
+          })()}
         </article>
 
         {/* Section propositions */}

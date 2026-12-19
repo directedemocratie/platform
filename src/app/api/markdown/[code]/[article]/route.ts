@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { slugify } from "@/utils/slugify";
+import { getLegalSource } from "@/lib/legalSources";
 
 export const dynamic = "force-dynamic";
 
@@ -65,14 +66,17 @@ export async function GET(_request: Request, context: Context) {
       ? `${article.number} : ${article.title}`
       : article.number;
 
+  const legalSource = getLegalSource(article.code.slug);
+  const officialDate = legalSource?.lastUpdated ?? article.updatedAt.toISOString().split("T")[0];
+
   const lines: string[] = [
     `# ${heading}`,
     "",
     `- **Texte** : ${article.code.name}`,
     `- **Page web** : ${pageUrl}`,
     `- **Source Markdown** : ${mdUrl}`,
-    `- **Dernière mise à jour** : ${article.updatedAt.toISOString().split("T")[0]}`,
-    `- **Source officielle** : Open Data LEGI`,
+    `- **Dernière mise à jour du texte (source)** : ${officialDate}`,
+    `- **Source officielle** : ${legalSource ? legalSource.sourceUrl : "Open Data LEGI"}`,
     "",
     "## Texte officiel",
     "",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
+import { getLegalSource } from "@/lib/legalSources";
 import CodeClient, { type CitizenProposal } from "./CodeClient";
 
 const INITIAL_BATCH_SIZE = 30;
@@ -130,6 +131,8 @@ export default async function CodePage({ params }: Props) {
     articleCount: c._count.articles,
   }));
 
+  const legalSource = getLegalSource(code.slug);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -157,7 +160,8 @@ export default async function CodePage({ params }: Props) {
         url: `${BASE_URL}/${code.slug}`,
         inLanguage: "fr-FR",
         legislationJurisdiction: "FR",
-        dateModified: code.updatedAt.toISOString(),
+        dateModified: legalSource?.lastUpdated ?? code.updatedAt.toISOString(),
+        ...(legalSource ? { isBasedOn: legalSource.sourceUrl } : {}),
         publisher: {
           "@type": "Organization",
           name: "Démocratie Directe",

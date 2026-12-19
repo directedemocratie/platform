@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import prisma from "@/lib/prisma";
 import { slugify } from "@/utils/slugify";
+import { getLegalSource } from "@/lib/legalSources";
 import ArticleClient from "./ArticleClient";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://directedemocratie.fr";
@@ -115,6 +116,8 @@ export default async function ArticlePage({ params }: Props) {
       ? `${article.number} : ${article.title}`
       : article.number;
 
+  const legalSource = getLegalSource(article.code.slug);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -149,7 +152,8 @@ export default async function ArticlePage({ params }: Props) {
         url: canonicalUrl,
         inLanguage: "fr-FR",
         legislationJurisdiction: "FR",
-        dateModified: article.updatedAt.toISOString(),
+        dateModified: legalSource?.lastUpdated ?? article.updatedAt.toISOString(),
+        ...(legalSource ? { isBasedOn: legalSource.sourceUrl } : {}),
         isPartOf: {
           "@type": "Legislation",
           name: article.code.name,
