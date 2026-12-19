@@ -283,11 +283,12 @@ async function syncCode(config: CodeConfig, dryRun: boolean) {
       continue;
     }
 
+    // On ne met pas à jour uniquement pour un décalage de numéro d'ordre
+    // (évite les écritures massives inutiles sur Neon et préserve updatedAt)
     const hasChanged =
       existing.content !== parsed.content ||
       existing.title !== parsed.number ||
-      existing.sectionId !== parsed.sectionId ||
-      existing.order !== parsed.order;
+      existing.sectionId !== parsed.sectionId;
 
     if (hasChanged) {
       toUpdate.push({
