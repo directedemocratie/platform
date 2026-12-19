@@ -59,6 +59,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: `${excerpt}... Proposez des amendements et débattez sur cet article du ${article.code.name}.`,
     alternates: {
       canonical: canonicalPath,
+      types: {
+        "text/markdown": `${canonicalPath}.md`,
+      },
     },
     openGraph: {
       title: `${pageTitle} | Démocratie Directe`,
