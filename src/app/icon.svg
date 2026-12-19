@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#1e1b4b"/>
+  <!-- Fronton / temple civique minimaliste -->
+  <polygon points="32,12 50,23 14,23" fill="#ffffff"/>
+  <rect x="16" y="25" width="32" height="3" rx="1" fill="#cbd5e1"/>
+  <!-- Colonnes -->
+  <rect x="18" y="30" width="5" height="16" rx="1" fill="#ffffff"/>
+  <rect x="29.5" y="30" width="5" height="16" rx="1" fill="#ffffff"/>
+  <rect x="41" y="30" width="5" height="16" rx="1" fill="#ffffff"/>
+  <!-- Socle tricolore -->
+  <rect x="14" y="48" width="12" height="4" rx="1" fill="#2563eb"/>
+  <rect x="26" y="48" width="12" height="4" fill="#ffffff"/>
+  <rect x="38" y="48" width="12" height="4" rx="1" fill="#dc2626"/>
+</svg>
