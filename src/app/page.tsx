@@ -61,6 +61,39 @@ async function getCategories(): Promise<Category[]> {
 export default async function Home() {
   const categories = await getCategories();
 
+  const faqItems = [
+    {
+      question: "Qu'est-ce que Démocratie Directe ?",
+      answer:
+        "Démocratie Directe est une plateforme citoyenne indépendante et open source qui permet de consulter les grands textes de loi français (Constitution, Code civil, Code pénal, Code du travail), de proposer des amendements argumentés et de voter pour dégager des consensus.",
+    },
+    {
+      question: "Les propositions et votes ont-ils une valeur légale en France ?",
+      answer:
+        "Non. Ce projet est une simulation collaborative à vocation pédagogique et expérimentale. Il n'est affilié à aucun parti ni institution publique, et les amendements ou votes publiés sur la plateforme n'ont aucune valeur juridique.",
+    },
+    {
+      question: "D'où proviennent les textes de loi affichés sur le site ?",
+      answer:
+        "Les textes officiels sont issus des données publiques françaises en Open Data (base LEGI), structurées par article pour faciliter la lecture, la recherche et la comparaison avec les propositions citoyennes.",
+    },
+    {
+      question: "Comment proposer un amendement sur un article de loi ?",
+      answer:
+        "Il suffit d'ouvrir un article, de se connecter via un lien temporaire envoyé par e-mail (Magic Link, sans mot de passe), puis de soumettre une modification accompagnée d'une justification argumentée. Les autres citoyens peuvent ensuite voter pour ou contre.",
+    },
+    {
+      question: "Le code source de la plateforme est-il ouvert ?",
+      answer:
+        "Oui, l'intégralité du code est open source et consultable librement sur GitHub afin de garantir la transparence du fonctionnement, du calcul des scores et de la gestion des données.",
+    },
+    {
+      question: "Comment accéder aux articles dans un format lisible par des IA ?",
+      answer:
+        "Chaque article dispose d'une version Markdown accessible en ajoutant .md à son URL (par exemple /constitution/article-1.md). Un index global est disponible sur /llms.txt et une version intégrale prioritaire sur /llms-full.txt.",
+    },
+  ];
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -86,6 +119,17 @@ export default async function Home() {
         url: "https://directedemocratie.fr",
         email: "contact@directedemocratie.fr",
         sameAs: ["https://github.com/directedemocratie/platform"],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqItems.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
       },
       ...(categories.length > 0
         ? [
@@ -257,6 +301,39 @@ export default async function Home() {
               ))}
             </div>
           )}
+        </section>
+
+        {/* Section FAQ */}
+        <section className="mt-16 bg-white border border-slate-100 rounded-3xl p-8 md:p-12 shadow-xl shadow-slate-100/40">
+          <div className="mb-8 max-w-2xl">
+            <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900 mb-3">
+              Questions fréquentes
+            </h3>
+            <p className="text-base text-slate-500 leading-relaxed">
+              Tout ce qu&apos;il faut savoir sur le fonctionnement de la plateforme et la démocratie directe en France.
+            </p>
+          </div>
+          <div className="divide-y divide-slate-100 border-t border-b border-slate-100">
+            {faqItems.map((item) => (
+              <details key={item.question} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 hover:text-indigo-700 transition-colors">
+                  <span>{item.question}</span>
+                  <svg
+                    className="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <p className="mt-3 text-sm md:text-base text-slate-600 leading-relaxed">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
         </section>
 
       </main>
