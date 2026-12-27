@@ -4,6 +4,7 @@ import { useEffect, useState, useRef, useCallback, Fragment } from "react";
 import Link from "next/link";
 import { slugify } from "@/utils/slugify";
 import { computeDiff } from "@/utils/diff";
+import CodeIcon from "@/components/CodeIcon";
 
 const BATCH_SIZE = 30;
 
@@ -142,7 +143,9 @@ export default function CodeClient({
               </Link>
               <span className="text-gray-300">/</span>
               <div className="flex items-center gap-2 min-w-0">
-                <span className="text-xl shrink-0">{codeIcon}</span>
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-100 shrink-0">
+                  <CodeIcon slug={codeSlug} className="w-4 h-4" />
+                </span>
                 <h1 className="text-lg font-bold text-gray-900 capitalize truncate">
                   {codeName}
                 </h1>

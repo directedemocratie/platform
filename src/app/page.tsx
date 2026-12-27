@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import prisma from "@/lib/prisma";
+import CodeIcon from "@/components/CodeIcon";
 
 export const metadata: Metadata = {
   title: "Démocratie Directe France : lire, amender et débattre les lois",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 interface Category {
   id: string;
   name: string;
-  icon: string;
+  slug: string;
   description: string;
   count: number;
   href: string;
@@ -38,7 +39,6 @@ async function getCategories(): Promise<Category[]> {
         name: true,
         slug: true,
         description: true,
-        icon: true,
         _count: {
           select: { articles: true },
         },
@@ -48,7 +48,7 @@ async function getCategories(): Promise<Category[]> {
     return codes.map((code) => ({
       id: code.id,
       name: code.name,
-      icon: code.icon,
+      slug: code.slug,
       description: code.description,
       count: code._count.articles,
       href: `/${code.slug}`,
@@ -279,8 +279,8 @@ export default async function Home() {
                 >
                   <article className="h-full bg-slate-50/50 border border-slate-100 rounded-2xl p-6 md:p-8 hover:bg-white hover:border-indigo-200 hover:shadow-2xl hover:shadow-indigo-500/5 transition-all duration-300">
                     <div className="flex items-start space-x-5">
-                      <span className="text-4xl p-3 bg-white border border-slate-100 rounded-xl group-hover:scale-110 group-hover:border-indigo-100 shadow-xs transition-all duration-300 shrink-0">
-                        {category.icon}
+                      <span className="inline-flex items-center justify-center w-12 h-12 bg-indigo-50/70 text-indigo-700 border border-indigo-100 rounded-xl group-hover:scale-105 group-hover:bg-indigo-100/70 transition-all duration-300 shrink-0">
+                        <CodeIcon slug={category.slug} className="w-6 h-6" />
                       </span>
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
