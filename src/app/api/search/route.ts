@@ -33,7 +33,11 @@ export async function GET(request: Request) {
       ],
     });
 
-    return NextResponse.json(articles);
+    return NextResponse.json(articles, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
+      },
+    });
   } catch (error: any) {
     console.error("Erreur dans GET /api/search :", error);
     return NextResponse.json({ error: error.message }, { status: 500 });

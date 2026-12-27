@@ -34,7 +34,11 @@ export async function GET(request: Request) {
         return NextResponse.json({ error: "Article non trouvé" }, { status: 404 });
       }
 
-      return NextResponse.json(article);
+      return NextResponse.json(article, {
+        headers: {
+          'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        },
+      });
     }
 
     // Sinon, on retourne la liste des articles d'un code avec pagination
@@ -65,7 +69,11 @@ export async function GET(request: Request) {
       skip: isPagingDisabled ? undefined : offset,
     });
 
-    return NextResponse.json(articles);
+    return NextResponse.json(articles, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      },
+    });
   } catch (error: any) {
     console.error("Erreur dans GET /api/articles :", error);
     return NextResponse.json({ error: error.message }, { status: 500 });

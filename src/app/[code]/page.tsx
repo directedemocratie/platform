@@ -4,6 +4,8 @@ import prisma from "@/lib/prisma";
 import { getLegalSource } from "@/lib/legalSources";
 import CodeClient, { type CitizenProposal } from "./CodeClient";
 
+export const revalidate = 3600;
+
 const INITIAL_BATCH_SIZE = 30;
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://directedemocratie.fr";
 

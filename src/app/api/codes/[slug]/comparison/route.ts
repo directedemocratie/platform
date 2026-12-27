@@ -86,17 +86,24 @@ export async function GET(
 
     const amendedCount = articles.filter((a) => a.hasAmendment).length;
 
-    return NextResponse.json({
-      code: {
-        name: code.name,
-        slug: code.slug,
-        description: code.description,
-        icon: code.icon,
+    return NextResponse.json(
+      {
+        code: {
+          name: code.name,
+          slug: code.slug,
+          description: code.description,
+          icon: code.icon,
+        },
+        totalArticles: articles.length,
+        amendedArticles: amendedCount,
+        articles,
       },
-      totalArticles: articles.length,
-      amendedArticles: amendedCount,
-      articles,
-    });
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        },
+      }
+    );
   } catch (error: any) {
     console.error('Erreur dans GET /api/codes/[slug]/comparison :', error);
     return NextResponse.json({ error: error.message }, { status: 500 });

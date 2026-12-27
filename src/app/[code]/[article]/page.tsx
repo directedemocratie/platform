@@ -5,6 +5,8 @@ import { slugify } from "@/utils/slugify";
 import { getLegalSource } from "@/lib/legalSources";
 import ArticleClient from "./ArticleClient";
 
+export const revalidate = 3600;
+
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://directedemocratie.fr";
 
 interface Props {
