@@ -3,6 +3,8 @@ import Link from "next/link";
 import prisma from "@/lib/prisma";
 import CodeIcon from "@/components/CodeIcon";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Démocratie Directe France : lire, amender et débattre les lois",
   description:
